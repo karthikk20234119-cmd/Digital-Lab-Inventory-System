@@ -1,0 +1,64 @@
+================================================================================
+                    QUICK START GUIDE - HOW TO RUN
+================================================================================
+
+STEP 1: Install Dependencies
+-----------------------------
+  cd backend
+  npm install
+  
+  cd ..\frontend
+  npm install
+
+
+STEP 2: Setup PostgreSQL
+-------------------------
+  Option A: Install PostgreSQL locally
+  Option B: Use Docker (Easiest):
+    docker run --name lab-inventory-db -e POSTGRES_DB=lab_inventory_db -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 5432:5432 -d postgres:14-alpine
+
+
+STEP 3: Create .env Files
+--------------------------
+  backend/.env:
+    - Set DB_PASSWORD to your PostgreSQL password
+    - Keep other defaults
+  
+  frontend/.env:
+    - REACT_APP_API_URL=http://localhost:5000/api
+    - REACT_APP_ENABLE_PWA=true
+
+
+STEP 4: Setup Database
+-----------------------
+  cd backend
+  node test-db-connection.js   # Test connection
+  npm run migrate               # Create tables
+  npm run seed                  # Create default data
+
+
+STEP 5: Start Servers
+---------------------
+  Terminal 1 (Backend):
+    cd backend
+    npm run dev
+  
+  Terminal 2 (Frontend):
+    cd frontend
+    npm start
+
+
+STEP 6: Access Application
+---------------------------
+  Frontend: http://localhost:3000
+  Backend:  http://localhost:5000/health
+  
+  Default Login:
+    Email: admin@labinventory.com
+    Password: Admin@123
+
+
+================================================================================
+For detailed instructions, see HOW_TO_RUN.md
+================================================================================
+
