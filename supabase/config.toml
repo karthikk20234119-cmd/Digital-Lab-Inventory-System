@@ -1,0 +1,83 @@
+# Supabase Configuration
+
+[project]
+name = "digital-lab-inventory-system"
+id = "your-project-id"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+smtp_port = 54325
+pop3_port = 54326
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[storage.buckets]
+[storage.buckets.qr-codes]
+public = false
+file_size_limit = "10MiB"
+allowed_mime_types = ["image/png", "image/jpeg", "image/svg+xml"]
+
+[storage.buckets.sds-files]
+public = false
+file_size_limit = "50MiB"
+allowed_mime_types = ["application/pdf"]
+
+[storage.buckets.asset-images]
+public = true
+file_size_limit = "10MiB"
+allowed_mime_types = ["image/png", "image/jpeg", "image/webp"]
+
+[storage.buckets.damage-reports]
+public = false
+file_size_limit = "10MiB"
+allowed_mime_types = ["image/png", "image/jpeg", "image/webp"]
+
+[storage.buckets.sop-documents]
+public = false
+file_size_limit = "50MiB"
+allowed_mime_types = ["application/pdf"]
+
+[storage.buckets.lms-videos]
+public = false
+file_size_limit = "500MiB"
+allowed_mime_types = ["video/mp4", "video/webm"]
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["https://localhost:3000"]
+jwt_expiry = 3600
+enable_signup = true
+enable_email_confirmations = false
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+[edge_runtime]
+enabled = true
+port = 54327
+
+[functions]
+enabled = true
+
