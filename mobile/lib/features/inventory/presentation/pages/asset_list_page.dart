@@ -165,7 +165,10 @@ class _AssetListPageState extends ConsumerState<AssetListPage> {
 
                 return RefreshIndicator(
                   onRefresh: () async {
+                    // Invalidate the provider to trigger a refresh
                     ref.invalidate(assetListProvider(_filters));
+                    // Wait for the provider to actually load the new data
+                    await ref.read(assetListProvider(_filters).future);
                   },
                   child: ListView.builder(
                     itemCount: assets.length,
