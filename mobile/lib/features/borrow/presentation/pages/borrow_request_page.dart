@@ -57,11 +57,23 @@ class _BorrowRequestPageState extends ConsumerState<BorrowRequestPage> {
       final repository = ref.read(borrowRepositoryProvider);
       final user = SupabaseService().currentUser;
       
+      if (user == null) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('You must be logged in to submit a borrow request'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+        return;
+      }
+      
       // Get user's department (would come from user profile)
       final userProfile = await SupabaseService().client
           .from('user_profiles')
           .select('department_id')
-          .eq('id', user!.id)
+          .eq('id', user.id)
           .single();
 
       await repository.createBorrowRequest(

@@ -121,15 +121,22 @@ class SqliteService {
     required String id,
     required String status,
     String? errorMessage,
+    int? retryCount,
   }) async {
     final db = await database;
+    final updateData = <String, dynamic>{
+      'status': status,
+      'error_message': errorMessage,
+      'updated_at': DateTime.now().millisecondsSinceEpoch,
+    };
+    
+    if (retryCount != null) {
+      updateData['retry_count'] = retryCount;
+    }
+    
     await db.update(
       'sync_queue',
-      {
-        'status': status,
-        'error_message': errorMessage,
-        'updated_at': DateTime.now().millisecondsSinceEpoch,
-      },
+      updateData,
       where: 'id = ?',
       whereArgs: [id],
     );

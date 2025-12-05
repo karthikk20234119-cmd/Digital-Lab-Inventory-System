@@ -1,3 +1,4 @@
+
 import 'dart:async';
 import 'dart:convert';
 import '../config/app_config.dart';
@@ -83,12 +84,14 @@ class SyncService {
           id: item['id'] as String,
           status: 'pending',
           errorMessage: e.toString(),
+          retryCount: retryCount,
         );
       } else {
         await SqliteService().updateSyncQueueStatus(
           id: item['id'] as String,
           status: 'failed',
           errorMessage: e.toString(),
+          retryCount: retryCount,
         );
       }
     }
