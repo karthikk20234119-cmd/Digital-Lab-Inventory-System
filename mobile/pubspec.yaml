@@ -1,0 +1,127 @@
+name: digital_lab_inventory
+description: Digital Lab Inventory System - Flutter 3 mobile app
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  flutter_riverpod: ^2.4.9
+  riverpod_annotation: ^2.3.3
+  
+  # Navigation
+  go_router: ^13.0.0
+  
+  # Supabase
+  supabase_flutter: ^2.3.4
+  
+  # Local Database
+  sqflite: ^2.3.0
+  path: ^1.8.3
+  
+  # Firebase Cloud Messaging
+  firebase_core: ^2.24.2
+  firebase_messaging: ^14.7.9
+  
+  # QR Code
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^5.2.3
+  
+  # NFC
+  nfc_manager: ^3.3.0
+  
+  # Authentication
+  local_auth: ^2.1.7
+  flutter_secure_storage: ^9.0.0
+  
+  # Internationalization
+  flutter_localizations:
+    sdk: flutter
+  
+  # HTTP & Networking
+  http: ^1.1.2
+  dio: ^5.4.0
+  
+  # Cryptography
+  crypto: ^3.0.3
+  
+  # File handling
+  file_picker: ^6.1.1
+  image_picker: ^1.0.5
+  path_provider: ^2.1.1
+  
+  # PDF & Documents
+  pdf: ^3.10.7
+  printing: ^5.12.0
+  syncfusion_flutter_pdfviewer: ^28.2.7
+  
+  # Excel & CSV
+  excel: ^2.1.0
+  csv: ^5.0.2
+  
+  # Charts & Visualization
+  fl_chart: ^0.65.0
+  syncfusion_flutter_charts: ^28.2.7
+  
+  # UI Components
+  flutter_svg: ^2.0.9
+  cached_network_image: ^3.3.0
+  shimmer: ^3.0.0
+  lottie: ^2.7.0
+  
+  # Date & Time
+  timeago: ^3.6.1
+  
+  # Location
+  geolocator: ^10.1.0
+  geocoding: ^2.1.1
+  
+  # Bluetooth
+  flutter_blue_plus: ^1.30.0
+  
+  # Video Player
+  video_player: ^2.8.1
+  chewie: ^1.7.4
+  
+  # Notifications
+  flutter_local_notifications: ^16.3.0
+  
+  # Utilities
+  uuid: ^4.2.1
+  equatable: ^2.0.5
+  json_annotation: ^4.8.1
+  freezed_annotation: ^2.4.1
+  connectivity_plus: ^5.0.2
+  package_info_plus: ^8.0.0
+  device_info_plus: ^11.5.0
+  
+  # Logging
+  logger: ^2.0.2
+  
+  # Dependency Injection
+  get_it: ^7.6.4
+  
+  # Code Generation
+  build_runner: ^2.4.7
+  freezed: ^2.4.6
+  json_serializable: ^6.7.1
+  riverpod_generator: ^2.3.9
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/icons/
+    - assets/images/
+    - assets/lottie/
+

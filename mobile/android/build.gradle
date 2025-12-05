@@ -1,0 +1,2 @@
+// Top-level Gradle file is now plugin-managed via settings.gradle and the app module plugins block.
+

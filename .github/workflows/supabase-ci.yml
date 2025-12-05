@@ -1,0 +1,91 @@
+name: Supabase CI
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'supabase/**'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'supabase/**'
+
+jobs:
+  validate-migrations:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      
+      - name: Validate migrations
+        run: |
+          supabase db reset --db-url ${{ secrets.SUPABASE_DB_URL }}
+          supabase migration list
+      
+      - name: Check RLS policies
+        run: |
+          # Validate RLS policies syntax
+          for file in supabase/migrations/*.sql; do
+            echo "Checking $file"
+            # Add validation logic
+          done
+
+  test-edge-functions:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Deno
+        uses: denoland/setup-deno@v1
+        with:
+          deno-version: v1.38.0
+      
+      - name: Test Edge Functions
+        run: |
+          cd supabase/functions
+          for dir in */; do
+            if [ -f "$dir/index.ts" ]; then
+              echo "Testing $dir"
+              deno check "$dir/index.ts"
+            fi
+          done
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: [validate-migrations, test-edge-functions]
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      
+      - name: Deploy migrations
+        run: |
+          supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_REF }}
+          supabase db push
+      
+      - name: Deploy Edge Functions
+        run: |
+          supabase functions deploy generate_qr
+          supabase functions deploy validate_qr
+          supabase functions deploy approve_borrow
+          supabase functions deploy issue_item
+          supabase functions deploy return_item
+          supabase functions deploy log_damage
+          supabase functions deploy maintenance_update
+          supabase functions deploy notify_user
+          supabase functions deploy ai/forecast_reorder
+          supabase functions deploy ai/summary_report
+          supabase functions deploy scheduled_expiry_alert
+          supabase functions deploy scheduled_low_stock_alert
+
